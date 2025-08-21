@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Player PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; text-align: center; }
+    iframe { width: 100%; max-width: 560px; height: 315px; margin-top: 20px; }
+    input { padding: 8px; width: 80%; max-width: 400px; }
+    button { padding: 8px 16px; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Player</h1>
+  <input type="text" id="url" placeholder="Cole o link do vídeo">
+  <button onclick="loadVideo()">Reproduzir</button>
+  <div id="player"></div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+
+    function loadVideo() {
+      const url = document.getElementById("url").value;
+      const videoId = url.split("v=")[1]?.split("&")[0];
+      if (videoId) {
+        document.getElementById("player").innerHTML = 
+          `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        alert("URL inválida");
+      }
+    }
+  </script>
+</body>
+</html>
